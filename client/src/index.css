@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Utility to hide scrollbars */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Markdown 样式 - 增强渲染效果 */
+.prose {
+  max-width: none;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #374151;
+}
+
+.prose h1 {
+  @apply text-2xl font-bold mb-4 mt-6 text-gray-900;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+}
+
+.prose h2 {
+  @apply text-lg font-bold mb-3 mt-5 text-gray-800;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.prose h3 {
+  @apply text-base font-semibold mb-2 mt-4 text-gray-800;
+}
+
+.prose h4 {
+  @apply text-sm font-semibold mb-2 mt-3 text-gray-700;
+}
+
+.prose p {
+  @apply mb-3 leading-relaxed;
+}
+
+.prose ul {
+  @apply list-disc pl-5 mb-3 space-y-1;
+}
+
+.prose ol {
+  @apply list-decimal pl-5 mb-3 space-y-1;
+}
+
+.prose li {
+  @apply text-gray-700 leading-relaxed;
+}
+
+.prose li::marker {
+  @apply text-indigo-500;
+}
+
+.prose code {
+  @apply bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded text-sm font-mono;
+}
+
+.prose pre {
+  @apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4;
+}
+
+.prose pre code {
+  @apply bg-transparent p-0 text-gray-100;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-indigo-400 pl-4 italic text-gray-600 my-4 bg-indigo-50/50 py-2 rounded-r-lg;
+}
+
+.prose a {
+  @apply text-indigo-600 underline hover:text-indigo-700 transition-colors;
+}
+
+.prose table {
+  @apply w-full border-collapse mb-4 text-sm;
+}
+
+.prose th, .prose td {
+  @apply border border-gray-200 px-3 py-2 text-left;
+}
+
+.prose th {
+  @apply bg-indigo-50 font-semibold text-indigo-700;
+}
+
+.prose tr:hover {
+  @apply bg-gray-50;
+}
+
+.prose strong {
+  @apply font-semibold text-gray-900;
+}
+
+.prose em {
+  @apply italic text-gray-600;
+}
+
+.prose hr {
+  @apply my-6 border-gray-200;
+}
+
+/* 官网富文本内容样式 - 中文段落格式化 */
+.prose-website {
+  @apply text-slate-700 leading-loose;
+}
+
+.prose-website p {
+  @apply mb-4 leading-loose;
+  text-indent: 2em; /* 首行缩进两个字符 */
+}
+
+.prose-website p:first-child {
+  text-indent: 2em;
+}
+
+/* 如果段落内有图片、表格等，不缩进 */
+.prose-website p:has(img),
+.prose-website p:has(table) {
+  text-indent: 0;
+}
+
+.prose-website h1,
+.prose-website h2,
+.prose-website h3,
+.prose-website h4 {
+  text-indent: 0;
+  @apply font-bold text-slate-900 mb-4 mt-6;
+}
+
+.prose-website h1 {
+  @apply text-2xl;
+}
+
+.prose-website h2 {
+  @apply text-xl;
+}
+
+.prose-website h3 {
+  @apply text-lg;
+}
+
+.prose-website ul,
+.prose-website ol {
+  @apply pl-8 mb-4 space-y-2;
+  text-indent: 0;
+}
+
+.prose-website li {
+  @apply leading-relaxed;
+  text-indent: 0;
+}
+
+.prose-website img {
+  @apply rounded-lg my-6 mx-auto max-w-full;
+}
+
+.prose-website table {
+  @apply w-full border-collapse mb-6 text-sm;
+}
+
+.prose-website th,
+.prose-website td {
+  @apply border border-slate-200 px-4 py-3 text-left;
+}
+
+.prose-website th {
+  @apply bg-slate-100 font-semibold text-slate-700;
+}
+
+.prose-website blockquote {
+  @apply border-l-4 border-blue-400 pl-4 italic text-slate-600 my-4 bg-blue-50/50 py-3 rounded-r-lg;
+  text-indent: 0;
+}
+
+.prose-website a {
+  @apply text-blue-600 underline hover:text-blue-700 transition-colors;
+}
+
+/* 科技感动画 */
+@keyframes scan {
+  0% {
+    transform: translateY(-100vh);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.animate-scan {
+  animation: scan 8s linear infinite;
+}
+
+/* 渐变文字动画 */
+@keyframes gradient-text {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-text {
+  background-size: 200% auto;
+  animation: gradient-text 3s ease infinite;
+}
+
+.glow {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.3), 0 0 40px rgba(6, 182, 212, 0.2), 0 0 60px rgba(6, 182, 212, 0.1);
+}
+
+/* =========================================
+   Quill Editor Alignment Support
+   修复富文本编辑器对齐样式在前端失效的问题
+   ========================================= */
+.ql-align-right {
+  text-align: right;
+  text-indent: 0 !important; /* 强制覆盖段落首行缩进 */
+}
+.ql-align-center {
+  text-align: center;
+  text-indent: 0 !important;
+}
+.ql-align-justify {
+  text-align: justify;
+  text-indent: 0 !important;
+}
+
+/* 针对 prose-website 内部的增强权重 */
+.prose-website .ql-align-right,
+.prose-website .ql-align-center,
+.prose-website .ql-align-justify {
+  text-indent: 0 !important;
+}

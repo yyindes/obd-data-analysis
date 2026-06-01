@@ -1,0 +1,50 @@
+# ============================================
+# 通用后端服务 Dockerfile
+# 支持多服务部署（单体/微服务）
+# ============================================
+FROM node:20-alpine
+
+# 安装系统依赖
+RUN apk add --no-cache \
+    curl \
+    python3 \
+    make \
+    g++ \
+    poppler-utils \
+    tesseract-ocr \
+    tesseract-ocr-data-chi_sim \
+    tesseract-ocr-data-eng \
+    cairo-dev \
+    pango-dev \
+    jpeg-dev \
+    giflib-dev \
+    ttf-dejavu \
+    font-noto-cjk \
+    fontconfig \
+    && fc-cache -fv
+
+WORKDIR /app
+
+# 复制依赖文件
+COPY package*.json ./
+COPY server/package*.json ./server/
+
+# 安装依赖
+RUN cd server && npm ci --only=production
+
+# 复制代码
+COPY server ./server
+COPY .env .env
+
+# 创建目录
+RUN mkdir -p /app/server/uploads /app/logs
+
+# 默认端口
+EXPOSE 3001
+
+# 健康检查
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+    CMD curl -f http://localhost:${PORT:-3001}/api/health || exit 1
+
+# 默认启动主服务
+CMD ["node", "server/index.js"]

@@ -1,0 +1,46 @@
+# Dependencies
+node_modules
+*/node_modules
+
+# Build outputs
+client/dist
+*.log
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment files (will use docker-compose env)
+.env.local
+.env.*.local
+
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile*
+docker-compose*
+.docker
+
+# Documentation
+*.md
+doc/
+
+# Data files (use volumes instead)
+server/uploads/*
+server/data/*
+server/*.db
+
+# Test files
+*.test.js
+*.spec.js
+__tests__
+coverage

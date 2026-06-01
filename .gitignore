@@ -1,0 +1,71 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Build outputs
+client/dist/
+dist/
+build/
+coverage/
+test-results/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.obd.example
+*.pem
+*.key
+*.p12
+*.pfx
+token.txt
+server/token.txt
+
+# Runtime data, uploads, backups, and logs
+server/data/
+server/uploads/
+server/backups/
+server/logs/
+server/tmp/
+server/vector_db/
+output/
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.backup
+*.restored
+
+# Local debug and generated reports
+server/debug_*.json
+server/debug_*.log
+server/debug_*.txt
+server/*_output.txt
+server/*_output.md
+server/report_*.txt
+server/roles_db.json
+server/roles_output.txt
+server/schema_output.txt
+server/slugs_output.txt
+server/stats_output*.txt
+server/sample_output.txt
+server/scripts/check_debug.txt
+server/scripts/*_output_json.txt
+server/doc_comparison_utf8.txt
+server/reparse_result*.md
+server/services/obd-watcher/import_state.json
+client/build*.log
+client/build*.txt
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker local state
+.docker/
